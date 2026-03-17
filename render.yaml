@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: lcu-gradehub
+    runtime: node
+    buildCommand: npm install && prisma generate && next build
+    startCommand: NODE_ENV=production node .next/standalone/server.js
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: DATABASE_URL
+        sync: false  # Set this in Render dashboard
+      - key: NEXTAUTH_SECRET
+        generateValue: true
+      - key: NEXTAUTH_URL
+        sync: false  # Set this to your deployed URL
